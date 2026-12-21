@@ -33,26 +33,26 @@ let tapX = 0;
 let tapY = 0;
 let giftCount = 0;
 let placing = false;
+const giftAliases = {
+    "gift1.png": "gift 1.png",
+    "gift2.png": "gift 2.png",
+    "gift3.png": "gift 3.png",
+    "gift4.png": "gift 4.png"
+};
 
-function showGift(gift) {
-    const giftSrc = resolveGiftSrc(gift.picture);
-    const rot = Math.floor(Math.random() * 11) - 5; // -5 to 5 deg
-
-    const image = document.createElement("img");
-    image.src = giftSrc;
-    image.className = "gift";
-    image.style.left = gift.x + "%";
-    image.style.top = gift.y + "%";
-    image.style.setProperty("--rot", rot + "deg");
-}
 function resolveGiftSrc(picture) {
     return giftAliases[picture] || picture;
 }
+
+function showGift(gift) {
+    const rot = Math.floor(Math.random() * 11) - 5; // -5 to 5 deg
+
     const image = document.createElement("img");
     image.src = resolveGiftSrc(gift.picture);
     image.className = "gift";
     image.style.left = gift.x + "%";
     image.style.top = gift.y + "%";
+    image.style.setProperty("--rot", rot + "deg");
 
     image.addEventListener("click", function () {
         readGift.src = resolveGiftSrc(gift.picture);
@@ -128,3 +128,56 @@ formCancel.addEventListener("click", function () {
 closeButton.addEventListener("click", function () {
     readBox.close();
 });
+const snowCanvas = document.getElementById("snowCanvas");
+const snowCtx = snowCanvas ? snowCanvas.getContext("2d") : null;
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (snowCanvas && snowCtx && !prefersReducedMotion) {
+    let flakes = [];
+
+    function resizeSnow() {
+        const dpr = window.devicePixelRatio || 1;
+        snowCanvas.width = Math.floor(window.innerWidth * dpr);
+        snowCanvas.height = Math.floor(window.innerHeight * dpr);
+        snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.min(90, Math.max(35, Math.floor(window.innerWidth / 16)));
+        flakes = Array.from({ length: count }, () => ({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            r: 1.2 + Math.random() * 2.6,
+            speedY: 0.6 + Math.random() * 1.4,
+            drift: (Math.random() - 0.5) * 0.6,
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.35 + Math.random() * 0.55
+        }));
+    }
+
+    function tickSnow() {
+        snowCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        for (const f of flakes) {
+            f.phase += 0.015;
+            f.y += f.speedY;
+            f.x += f.drift + Math.sin(f.phase) * 0.35;
+
+            if (f.y > window.innerHeight + 8) {
+                f.y = -8;
+                f.x = Math.random() * window.innerWidth;
+            }
+            if (f.x > window.innerWidth + 8) f.x = -8;
+            if (f.x < -8) f.x = window.innerWidth + 8;
+
+            snowCtx.beginPath();
+            snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            snowCtx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+            snowCtx.fill();
+        }
+
+        requestAnimationFrame(tickSnow);
+    }
+
+    resizeSnow();
+    window.addEventListener("resize", resizeSnow);
+    requestAnimationFrame(tickSnow);
+}
