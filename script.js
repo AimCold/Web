@@ -35,13 +35,16 @@ let giftCount = 0;
 let placing = false;
 
 function showGift(gift) {
-    const giftAliases = {
-    "gift1.png": "gift 1.png",
-    "gift2.png": "gift 2.png",
-    "gift3.png": "gift 3.png",
-    "gift4.png": "gift 4.png"
-};
+    const giftSrc = resolveGiftSrc(gift.picture);
+    const rot = Math.floor(Math.random() * 11) - 5; // -5 to 5 deg
 
+    const image = document.createElement("img");
+    image.src = giftSrc;
+    image.className = "gift";
+    image.style.left = gift.x + "%";
+    image.style.top = gift.y + "%";
+    image.style.setProperty("--rot", rot + "deg");
+}
 function resolveGiftSrc(picture) {
     return giftAliases[picture] || picture;
 }
