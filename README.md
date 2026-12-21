@@ -4,7 +4,11 @@ An interactive **Color My Tree**–style web app built with HTML, CSS, JavaScrip
 
 ## Screenshot
 
-![Gifting Tree preview](screenshot.png)
+Gifting Tree preview:
+
+<img width="2876" height="1626" alt="Screenshot 2026-12-21 201023" src="https://github.com/user-attachments/assets/eeda4552-153b-4ce4-b299-35f16f38211e" />
+
+Link: https://aimcold.github.io/Web/
 
 ## Features
 - **Live Firebase sync:** Gifts are saved in Realtime Database and appear automatically for every visitor via `child_added`.
