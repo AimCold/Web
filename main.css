@@ -17,7 +17,7 @@ body > :not(#snowCanvas) {
     position: relative;
     z-index: 1;
 }
-    background: radial-gradient(circle at 50% 25%, #1d3557 0%, #0d1b2e 70%);
+    background: radial-gradient(circle at 50% 25%, #3865a2 0%, #031632 70%);
     color: white;
     text-align: center;
     font-family: cursive, sans-serif;
@@ -50,6 +50,7 @@ h1 {
 }
 
 #treeImage {
+    image-rendering: pixelated;
     display: block;
     width: 300px;
     max-width: 80vw;
@@ -57,7 +58,7 @@ h1 {
 }
 
 #tree.placing {
-    outline: 3px dashed gold;
+    outline: 3px dashed rgb(26, 164, 13);
     outline-offset: 6px;
     border-radius: 12px;
 }
@@ -68,8 +69,8 @@ button {
     padding: 10px 18px;
     margin: 6px;
     border-radius: 10px;
-    border: 2px solid #ffd166;
-    background: #ffd166;
+    border: 2px solid #66e0ff;
+    background: #66e0ff;
     color: #000000;
     font-weight: bold;
     cursor: pointer;
@@ -87,6 +88,7 @@ button:hover {
 }
 
 .gift {
+    image-rendering: pixelated;
     position: absolute;
     width: 11%;
     height: 11%;
@@ -125,6 +127,7 @@ button:hover {
 }
 
 #picker img {
+    image-rendering: pixelated;
     display: block;
     width: 56px;
     height: 56px;
@@ -211,6 +214,7 @@ textarea {
 }
 
 #readGift {
+    image-rendering: pixelated;
     display: block;
     margin: 0 auto 12px;
     object-fit: contain;
