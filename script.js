@@ -1,12 +1,12 @@
-const firebaseConfig = {
-  apiKey: "AIzaSyCf3qysHtvkarQz66JrBcOhicdJ-xD95j0",
-  authDomain: "tree-5e9f5.firebaseapp.com",
-  databaseURL: "https://tree-5e9f5-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "tree-5e9f5",
-  storageBucket: "tree-5e9f5.firebasestorage.app",
-  messagingSenderId: "100842209179",
-  appId: "1:100842209179:web:7e3ab76e0b2e46fe836b3e"
-};
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT.appspot.com",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
+  };
 
 firebase.initializeApp(firebaseConfig);
 const notebook = firebase.database().ref("gifts");
