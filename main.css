@@ -5,7 +5,7 @@
 }
 
 body {
-    background: radial-gradient(circle at 50% 25%, #1d3557 0%, #0d1b2e 70%)
+    background: radial-gradient(circle at 50% 25%, #1d3557 0%, #0d1b2e 70%);
     color: white;
     text-align: center;
     font-family: cursive, sans-serif;
@@ -58,7 +58,7 @@ button {
     border-radius: 10px;
     border: 2px solid #ffd166;
     background: #ffd166;
-    color: #0d1b2e;
+    color: #000000;
     font-weight: bold;
     cursor: pointer;
     transition: transform 0.15s ease, opacity 0.15s ease;

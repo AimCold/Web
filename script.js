@@ -35,14 +35,24 @@ let giftCount = 0;
 let placing = false;
 
 function showGift(gift) {
+    const giftAliases = {
+    "gift1.png": "gift 1.png",
+    "gift2.png": "gift 2.png",
+    "gift3.png": "gift 3.png",
+    "gift4.png": "gift 4.png"
+};
+
+function resolveGiftSrc(picture) {
+    return giftAliases[picture] || picture;
+}
     const image = document.createElement("img");
-    image.src = gift.picture;
+    image.src = resolveGiftSrc(gift.picture);
     image.className = "gift";
     image.style.left = gift.x + "%";
     image.style.top = gift.y + "%";
 
     image.addEventListener("click", function () {
-        readGift.src = gift.picture;
+        readGift.src = resolveGiftSrc(gift.picture);
         readMessage.textContent = gift.message;
         readName.textContent = "from " + gift.name;
         readBox.showModal();
