@@ -5,7 +5,7 @@
 }
 
 body {
-    background: #0d1b2e;
+    background: radial-gradient(circle at 50% 25%, #1d3557 0%, #0d1b2e 70%)
     color: white;
     text-align: center;
     font-family: cursive, sans-serif;
@@ -88,4 +88,124 @@ button:hover {
 
 #tree.placing .gift {
     pointer-events: none;
+}
+
+/* Gift picker */
+#picker {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 8px 0 16px;
+}
+
+#picker label {
+    position: relative;
+    margin: 0;
+}
+
+#picker input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#picker img {
+    display: block;
+    width: 56px;
+    height: 56px;
+    padding: 4px;
+    object-fit: contain;
+    border: 3px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+#picker label:hover img {
+    transform: translateY(-2px);
+}
+
+#picker input:checked + img {
+    border-color: #38bdf8;
+    background: rgba(56, 189, 248, 0.16);
+}
+
+/* Dialogs */
+dialog {
+    width: min(92vw, 440px);
+    max-height: 88vh;
+    overflow: auto;
+    padding: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 16px;
+    background: #13263f;
+    color: #f8fafc;
+    text-align: left;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+dialog::backdrop {
+    background: rgba(4, 10, 20, 0.72);
+    backdrop-filter: blur(3px);
+}
+
+dialog h2 {
+    margin: 0 0 12px;
+    font-size: 1.35rem;
+    color: #ffd166;
+}
+
+label {
+    display: block;
+    margin: 12px 0 6px;
+    font-size: 0.92rem;
+    color: #cbd5e1;
+}
+
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: #0a1524;
+    color: #f8fafc;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+    outline: 2px solid #38bdf8;
+    border-color: transparent;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 92px;
+}
+
+.note {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin: 12px 0;
+}
+
+#readBox {
+    text-align: center;
+}
+
+#readGift {
+    display: block;
+    margin: 0 auto 12px;
+    object-fit: contain;
+}
+
+#readMessage {
+    font-size: 1.05rem;
+    line-height: 1.5;
+    margin: 10px 0;
+    white-space: pre-wrap;
+    word-break: break-word;
 }
