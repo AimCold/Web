@@ -2,11 +2,9 @@
 
 An interactive **Color My Tree**–style web app built with HTML, CSS, JavaScript, and Firebase Realtime Database. Visitors can pick a pixel-art gift, tap anywhere on the tree to place it, and leave a public message for everyone to read.
 
-## Screenshot
-
 Gifting Tree preview:
 
-<img width="2876" height="1626" alt="Screenshot 2026-12-21 201023" src="https://github.com/user-attachments/assets/eeda4552-153b-4ce4-b299-35f16f38211e" />
+<img width="2880" height="1564" alt="Screenshot 2026-12-21 203412" src="https://github.com/user-attachments/assets/a593aacd-e0a4-4b62-a9e9-abae4e1c2f8b" />
 
 Link: https://aimcold.github.io/Web/
 
