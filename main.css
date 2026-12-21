@@ -20,7 +20,7 @@ body > :not(#snowCanvas) {
     background: radial-gradient(circle at 50% 25%, #3865a2 0%, #031632 70%);
     color: white;
     text-align: center;
-    font-family: cursive, sans-serif;
+    font-family: sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, sans-serif;
     font-size: 18px;
     padding: 16px;
     min-height: 100vh;
@@ -64,7 +64,7 @@ h1 {
 }
 
 button {
-    font-family: inherit;
+    font-family: sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, sans-serif;
     font-size: 1rem;
     padding: 10px 18px;
     margin: 6px;
@@ -188,7 +188,7 @@ textarea {
     border: 1px solid rgba(255, 255, 255, 0.22);
     background: #0a1524;
     color: #f8fafc;
-    font-family: inherit;
+    font-family: sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, sans-serif;
     font-size: 0.95rem;
 }
 
